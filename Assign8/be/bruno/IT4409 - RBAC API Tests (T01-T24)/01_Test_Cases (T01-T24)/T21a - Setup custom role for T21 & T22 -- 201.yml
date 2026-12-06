@@ -1,0 +1,40 @@
+info:
+  name: T21a - Setup custom role for T21 & T22 -> 201
+  type: http
+  seq: 25
+
+http:
+  method: POST
+  url: "{{baseUrl}}/roles"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "code": "custom-test-{{$timestamp}}",
+        "name": "Custom Role Test",
+        "permissions": ["users:read"]
+      }
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T21a - Create custom role 201\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(201);\r
+
+        \    bru.setCollectionVar(\"customRoleId\", res.getBody().id);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

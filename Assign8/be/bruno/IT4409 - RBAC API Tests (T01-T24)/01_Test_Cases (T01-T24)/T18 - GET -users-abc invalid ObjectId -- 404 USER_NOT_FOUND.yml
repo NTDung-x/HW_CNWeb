@@ -1,0 +1,29 @@
+info:
+  name: T18 - GET /users/abc invalid ObjectId -> 404 USER_NOT_FOUND
+  type: http
+  seq: 22
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users/abc"
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T18 - 404 USER_NOT_FOUND\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(404);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"USER_NOT_FOUND\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

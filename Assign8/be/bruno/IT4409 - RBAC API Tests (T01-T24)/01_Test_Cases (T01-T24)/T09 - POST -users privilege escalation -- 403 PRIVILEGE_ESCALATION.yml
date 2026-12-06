@@ -1,0 +1,41 @@
+info:
+  name: T09 - POST /users privilege escalation -> 403 PRIVILEGE_ESCALATION
+  type: http
+  seq: 9
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "email": "esc.{{$timestamp}}@sis.hust.edu.vn",
+        "fullName": "Escalation User",
+        "password": "TestUser@2026",
+        "roleIds": ["{{superAdminRoleId}}"]
+      }
+  auth:
+    type: bearer
+    token: "{{tokenManager}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T09 - 403 PRIVILEGE_ESCALATION\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(403);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"PRIVILEGE_ESCALATION\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

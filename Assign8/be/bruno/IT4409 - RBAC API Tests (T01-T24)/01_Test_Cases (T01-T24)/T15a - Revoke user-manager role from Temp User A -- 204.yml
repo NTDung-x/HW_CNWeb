@@ -1,0 +1,27 @@
+info:
+  name: T15a - Revoke user-manager role from Temp User A -> 204
+  type: http
+  seq: 16
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/users/{{tempUserAId}}/roles/{{userManagerRoleId}}"
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T15a - Revoke role 204\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(204);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

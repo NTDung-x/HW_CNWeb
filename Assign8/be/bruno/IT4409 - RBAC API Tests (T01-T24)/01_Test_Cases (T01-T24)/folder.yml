@@ -1,0 +1,7 @@
+info:
+  name: 01_Test_Cases (T01-T24)
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit

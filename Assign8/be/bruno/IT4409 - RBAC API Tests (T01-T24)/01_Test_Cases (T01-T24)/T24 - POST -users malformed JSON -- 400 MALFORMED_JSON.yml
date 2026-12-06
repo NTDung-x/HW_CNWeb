@@ -1,0 +1,35 @@
+info:
+  name: T24 - POST /users malformed JSON -> 400 MALFORMED_JSON
+  type: http
+  seq: 30
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: '{"email": "broken@sis.hust.edu.vn",'
+  auth:
+    type: bearer
+    token: "{{tokenManager}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T24 - 400 MALFORMED_JSON\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(400);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"MALFORMED_JSON\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

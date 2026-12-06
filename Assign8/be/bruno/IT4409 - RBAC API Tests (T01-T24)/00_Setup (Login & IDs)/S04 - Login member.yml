@@ -1,0 +1,39 @@
+info:
+  name: S04 - Login member
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/tokens"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "grantType": "password",
+        "email": "{{memberEmail}}",
+        "password": "{{memberPassword}}"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"S04 - Login member (200)\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        \    const data = res.getBody();\r
+
+        \    bru.setCollectionVar(\"tokenMember\", data.accessToken);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,42 @@
+info:
+  name: "T23 - Spoofed header X-User-Role: admin with member token -> 403 FORBIDDEN"
+  type: http
+  seq: 29
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: X-User-Role
+      value: admin
+  body:
+    type: json
+    data: |-
+      {
+        "email": "spoof@sis.hust.edu.vn",
+        "fullName": "Spoof User",
+        "password": "TestUser@2026"
+      }
+  auth:
+    type: bearer
+    token: "{{tokenMember}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T23 - 403 FORBIDDEN (header ignored)\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(403);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"FORBIDDEN\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

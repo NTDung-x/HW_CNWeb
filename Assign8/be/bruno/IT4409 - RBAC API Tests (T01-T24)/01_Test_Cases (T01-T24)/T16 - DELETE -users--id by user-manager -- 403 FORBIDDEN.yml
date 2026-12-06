@@ -1,0 +1,29 @@
+info:
+  name: T16 - DELETE /users/:id by user-manager -> 403 FORBIDDEN
+  type: http
+  seq: 18
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/users/{{targetUserId}}"
+  auth:
+    type: bearer
+    token: "{{tokenManager}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T16 - 403 FORBIDDEN\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(403);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"FORBIDDEN\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

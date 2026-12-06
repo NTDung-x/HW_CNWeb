@@ -1,0 +1,29 @@
+info:
+  name: T21 - DELETE /roles/<role in use> -> 409 ROLE_IN_USE
+  type: http
+  seq: 28
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/roles/{{customRoleId}}"
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T21 - 409 ROLE_IN_USE\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(409);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"ROLE_IN_USE\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

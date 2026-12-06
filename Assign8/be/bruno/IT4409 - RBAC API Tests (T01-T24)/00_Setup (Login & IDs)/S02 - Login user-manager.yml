@@ -1,0 +1,39 @@
+info:
+  name: S02 - Login user-manager
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/tokens"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "grantType": "password",
+        "email": "{{managerEmail}}",
+        "password": "{{managerPassword}}"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"S02 - Login user-manager (200)\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        \    const data = res.getBody();\r
+
+        \    bru.setCollectionVar(\"tokenManager\", data.accessToken);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

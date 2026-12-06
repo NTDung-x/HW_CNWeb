@@ -1,0 +1,40 @@
+info:
+  name: T07 - POST /users duplicate email -> 409 EMAIL_ALREADY_EXISTS
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "email": "{{targetUserEmail}}",
+        "fullName": "Duplicate Email",
+        "password": "TestUser@2026"
+      }
+  auth:
+    type: bearer
+    token: "{{tokenManager}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T07 - 409 EMAIL_ALREADY_EXISTS\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(409);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"EMAIL_ALREADY_EXISTS\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

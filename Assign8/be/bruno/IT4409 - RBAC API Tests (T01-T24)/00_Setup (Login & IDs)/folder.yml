@@ -1,0 +1,7 @@
+info:
+  name: 00_Setup (Login & IDs)
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

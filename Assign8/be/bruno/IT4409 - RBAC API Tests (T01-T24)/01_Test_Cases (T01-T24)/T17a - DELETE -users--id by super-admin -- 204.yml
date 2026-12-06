@@ -1,0 +1,27 @@
+info:
+  name: T17a - DELETE /users/:id by super-admin -> 204
+  type: http
+  seq: 19
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/users/{{targetUserId}}"
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T17a - 204 Soft Deleted\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(204);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

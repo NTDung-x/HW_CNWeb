@@ -1,0 +1,42 @@
+info:
+  name: T10 - PATCH /users/:id partial update -> 200
+  type: http
+  seq: 10
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/users/{{targetUserId}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "phone": "+84911222333"
+      }
+  auth:
+    type: bearer
+    token: "{{tokenManager}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T10 - 200 partial update preserves other fields\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        \    const data = res.getBody();\r
+
+        \    expect(data.phone).to.eql(\"+84911222333\");\r
+
+        \    expect(data.fullName).to.eql(\"Nguyen Van Test T06\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

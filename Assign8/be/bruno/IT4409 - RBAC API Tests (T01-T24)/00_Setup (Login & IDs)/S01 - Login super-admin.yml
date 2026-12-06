@@ -1,0 +1,39 @@
+info:
+  name: S01 - Login super-admin
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/tokens"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "grantType": "password",
+        "email": "{{adminEmail}}",
+        "password": "{{adminPassword}}"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"S01 - Login super-admin (200)\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        \    const data = res.getBody();\r
+
+        \    bru.setCollectionVar(\"tokenAdmin\", data.accessToken);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

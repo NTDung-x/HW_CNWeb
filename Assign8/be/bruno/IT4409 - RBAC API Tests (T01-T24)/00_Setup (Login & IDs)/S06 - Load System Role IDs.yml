@@ -1,0 +1,43 @@
+info:
+  name: S06 - Load System Role IDs
+  type: http
+  seq: 6
+
+http:
+  method: GET
+  url: "{{baseUrl}}/roles?limit=100"
+  params:
+    - name: limit
+      value: "100"
+      type: query
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"S06 - Load Roles (200)\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        \    const roles = res.getBody().data;\r
+
+        \    const byCode = Object.fromEntries(roles.map(r => [r.code, r.id]));\r
+
+        \    bru.setCollectionVar(\"superAdminRoleId\", byCode[\"super-admin\"]);\r
+
+        \    bru.setCollectionVar(\"userManagerRoleId\", byCode[\"user-manager\"]);\r
+
+        \    bru.setCollectionVar(\"auditorRoleId\", byCode[\"auditor\"]);\r
+
+        \    bru.setCollectionVar(\"memberRoleId\", byCode[\"member\"]);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

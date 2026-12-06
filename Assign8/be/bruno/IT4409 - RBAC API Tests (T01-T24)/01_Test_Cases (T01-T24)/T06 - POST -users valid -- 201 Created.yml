@@ -1,0 +1,49 @@
+info:
+  name: T06 - POST /users valid -> 201 Created
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "email": "test.t06.{{$timestamp}}@sis.hust.edu.vn",
+        "fullName": "Nguyen Van Test T06",
+        "phone": "+84901234567",
+        "password": "TestUser@2026"
+      }
+  auth:
+    type: bearer
+    token: "{{tokenManager}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T06 - 201 Created, Location header, no passwordHash\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(201);\r
+
+        \    expect(res.getHeaders()).to.have.property(\"Location\".toLowerCase());\r
+
+        \    const data = res.getBody();\r
+
+        \    expect(data).to.not.have.property(\"passwordHash\");\r
+
+        \    bru.setCollectionVar(\"targetUserId\", data.id);\r
+
+        \    bru.setCollectionVar(\"targetUserEmail\", data.email);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

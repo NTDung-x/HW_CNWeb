@@ -1,0 +1,45 @@
+info:
+  name: S07 - Create Temp User A (for T15)
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/users"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "email": "temp.t15.{{$timestamp}}@sis.hust.edu.vn",
+        "fullName": "Temp User T15",
+        "password": "TempUser@2026",
+        "roleIds": ["{{userManagerRoleId}}"]
+      }
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"S07 - Create Temp User A (201)\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(201);\r
+
+        \    const data = res.getBody();\r
+
+        \    bru.setCollectionVar(\"tempUserAId\", data.id);\r
+
+        \    bru.setCollectionVar(\"tempUserAEmail\", data.email);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

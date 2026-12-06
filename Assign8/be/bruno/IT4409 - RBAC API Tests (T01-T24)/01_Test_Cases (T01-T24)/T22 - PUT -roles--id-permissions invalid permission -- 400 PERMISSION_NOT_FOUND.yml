@@ -1,0 +1,38 @@
+info:
+  name: T22 - PUT /roles/:id/permissions invalid permission -> 400 PERMISSION_NOT_FOUND
+  type: http
+  seq: 26
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/roles/{{customRoleId}}/permissions"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "permissions": ["users:fly"]
+      }
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T22 - 400 PERMISSION_NOT_FOUND\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(400);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"PERMISSION_NOT_FOUND\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

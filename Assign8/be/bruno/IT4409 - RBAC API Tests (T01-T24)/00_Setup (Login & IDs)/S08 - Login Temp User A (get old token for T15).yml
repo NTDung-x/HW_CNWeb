@@ -1,0 +1,37 @@
+info:
+  name: S08 - Login Temp User A (get old token for T15)
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/tokens"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "grantType": "password",
+        "email": "{{tempUserAEmail}}",
+        "password": "TempUser@2026"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"S08 - Login Temp User A (200)\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        \    bru.setCollectionVar(\"tokenTempA\", res.getBody().accessToken);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

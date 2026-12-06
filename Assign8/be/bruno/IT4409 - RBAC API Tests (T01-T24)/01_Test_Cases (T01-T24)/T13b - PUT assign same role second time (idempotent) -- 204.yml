@@ -1,0 +1,27 @@
+info:
+  name: T13b - PUT assign same role second time (idempotent) -> 204
+  type: http
+  seq: 14
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/users/{{targetUserId}}/roles/{{auditorRoleId}}"
+  auth:
+    type: bearer
+    token: "{{tokenManager}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T13b - 204 Idempotent\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(204);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

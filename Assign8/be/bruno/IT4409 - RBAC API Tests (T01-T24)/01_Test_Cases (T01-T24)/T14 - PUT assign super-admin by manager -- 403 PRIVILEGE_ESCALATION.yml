@@ -1,0 +1,29 @@
+info:
+  name: T14 - PUT assign super-admin by manager -> 403 PRIVILEGE_ESCALATION
+  type: http
+  seq: 15
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/users/{{targetUserId}}/roles/{{superAdminRoleId}}"
+  auth:
+    type: bearer
+    token: "{{tokenManager}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T14 - 403 PRIVILEGE_ESCALATION\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(403);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"PRIVILEGE_ESCALATION\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

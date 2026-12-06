@@ -1,0 +1,76 @@
+opencollection: 1.0.0
+
+info:
+  name: IT4409 - RBAC API Tests (T01-T24)
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: baseUrl
+      value: https://hw-cnweb.onrender.com/api/v1
+    - name: adminEmail
+      value: gv.admin@sis.hust.edu.vn
+    - name: adminPassword
+      value: GvAdmin@1234
+    - name: managerEmail
+      value: gv.manager@sis.hust.edu.vn
+    - name: managerPassword
+      value: GvManager@1234
+    - name: auditorEmail
+      value: gv.auditor@sis.hust.edu.vn
+    - name: auditorPassword
+      value: GvAuditor@1234
+    - name: memberEmail
+      value: gv.member@sis.hust.edu.vn
+    - name: memberPassword
+      value: GvMember@1234
+    - name: tokenAdmin
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE0ZmJmZGZkMjliMDEzMzZjMzIwN2QiLCJpYXQiOjE3OTY1NDIzNDUsImV4cCI6MTc5NjU0NTk0NX0.Rne4euwLZQ0KIsMkGoYBGd97adYVa54bEoyHPAhZBX0
+    - name: tokenManager
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE0ZmJmZWZkMjliMDEzMzZjMzIwN2UiLCJpYXQiOjE3OTY1NDIzNDYsImV4cCI6MTc5NjU0NTk0Nn0.2wHB74iM1HZix4MWKhWniEkeHyVcLD1ZMlxm444_r1M
+    - name: tokenAuditor
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE0ZmJmZWZkMjliMDEzMzZjMzIwN2YiLCJpYXQiOjE3OTY1NDIzNDcsImV4cCI6MTc5NjU0NTk0N30.Ld7VT35n0F0YcWwEXCB2v9kcImo2V99qvchw_OyBUYo
+    - name: tokenMember
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE0ZmJmZWZkMjliMDEzMzZjMzIwODAiLCJpYXQiOjE3OTY1NDIzNDgsImV4cCI6MTc5NjU0NTk0OH0.bNUkAAWoBMddlZgAGVmln4cEQeBU1I3GyuJTXb0ANMk
+    - name: managerUserId
+      value: 6b14fbfefd29b01336c3207e
+    - name: superAdminRoleId
+      value: 6b14fbfcfd29b01336c32072
+    - name: userManagerRoleId
+      value: 6b14fbfcfd29b01336c32073
+    - name: auditorRoleId
+      value: 6b14fbfcfd29b01336c32074
+    - name: memberRoleId
+      value: 6b14fbfcfd29b01336c32075
+    - name: tempUserAId
+      value: 6b150f8f6187d60fdd269b7f
+    - name: tempUserAEmail
+      value: temp.t15.1796542351@sis.hust.edu.vn
+    - name: tokenTempA
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjE1MGY4ZjYxODdkNjBmZGQyNjliN2YiLCJpYXQiOjE3OTY1NDIzNTIsImV4cCI6MTc5NjU0NTk1Mn0.u6AoLlRJyNTgXsNAi1UkFxwC2oSfQZsYPVat7OhvxQE
+    - name: targetUserId
+      value: 6b150f936187d60fdd269b95
+    - name: targetUserEmail
+      value: test.t06.1796542355@sis.hust.edu.vn
+    - name: customRoleId
+      value: 6b150f9c6187d60fdd269bdf
+
+docs:
+  content: Bộ kiểm thử tự động T01-T24 cho bài tập Fullstack RBAC. Import trực tiếp vào Bruno hoặc Postman.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

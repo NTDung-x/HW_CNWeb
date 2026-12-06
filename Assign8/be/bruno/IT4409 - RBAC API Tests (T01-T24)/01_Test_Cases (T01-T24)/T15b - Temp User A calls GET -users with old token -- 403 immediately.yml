@@ -1,0 +1,29 @@
+info:
+  name: T15b - Temp User A calls GET /users with old token -> 403 immediately
+  type: http
+  seq: 17
+
+http:
+  method: GET
+  url: "{{baseUrl}}/users"
+  auth:
+    type: bearer
+    token: "{{tokenTempA}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T15b - 403 FORBIDDEN immediately\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(403);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"FORBIDDEN\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

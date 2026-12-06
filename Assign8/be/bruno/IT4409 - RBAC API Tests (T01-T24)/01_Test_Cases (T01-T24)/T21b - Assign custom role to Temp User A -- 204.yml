@@ -1,0 +1,27 @@
+info:
+  name: T21b - Assign custom role to Temp User A -> 204
+  type: http
+  seq: 27
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/users/{{tempUserAId}}/roles/{{customRoleId}}"
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T21b - Assign custom role 204\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(204);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

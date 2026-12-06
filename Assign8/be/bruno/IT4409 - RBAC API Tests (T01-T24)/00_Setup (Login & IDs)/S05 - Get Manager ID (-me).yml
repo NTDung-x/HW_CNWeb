@@ -1,0 +1,31 @@
+info:
+  name: S05 - Get Manager ID (/me)
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{baseUrl}}/me"
+  auth:
+    type: bearer
+    token: "{{tokenManager}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"S05 - Get Manager ID (200)\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(200);\r
+
+        \    const data = res.getBody();\r
+
+        \    bru.setCollectionVar(\"managerUserId\", data.id);\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

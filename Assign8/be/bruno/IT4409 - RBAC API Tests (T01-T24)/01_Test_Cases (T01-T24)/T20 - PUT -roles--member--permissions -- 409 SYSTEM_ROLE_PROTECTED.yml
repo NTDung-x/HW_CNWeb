@@ -1,0 +1,38 @@
+info:
+  name: T20 - PUT /roles/<member>/permissions -> 409 SYSTEM_ROLE_PROTECTED
+  type: http
+  seq: 24
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/roles/{{memberRoleId}}/permissions"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "permissions": ["users:read"]
+      }
+  auth:
+    type: bearer
+    token: "{{tokenAdmin}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: "test(\"T20 - 409 SYSTEM_ROLE_PROTECTED\", function () {\r
+
+        \    expect(res.getStatus()).to.equal(409);\r
+
+        \    expect(res.getBody().error.code).to.eql(\"SYSTEM_ROLE_PROTECTED\");\r
+
+        });"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
