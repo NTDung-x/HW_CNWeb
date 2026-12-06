@@ -2,7 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
-const { authenticate } = require("../middleware/auth");
+const { authenticate } = require("../middlewares/auth");
 const { fail, detail, userView } = require("../utils/http");
 
 const router = express.Router();

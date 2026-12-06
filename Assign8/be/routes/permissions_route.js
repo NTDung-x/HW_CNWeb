@@ -1,6 +1,6 @@
 const express = require("express");
 const Permission = require("../models/Permission");
-const { authenticate, requirePermission } = require("../middleware/auth");
+const { authenticate, requirePermission } = require("../middlewares/auth");
 
 const router = express.Router();
 router.use(authenticate);

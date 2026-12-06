@@ -2,7 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 const Role = require("../models/Role");
-const { authenticate, requirePermission } = require("../middleware/auth");
+const { authenticate, requirePermission } = require("../middlewares/auth");
 const { missingPermissions, isLastSuperAdmin } = require("../utils/rbac");
 const {
   fail,

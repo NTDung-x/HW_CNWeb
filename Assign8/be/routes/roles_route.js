@@ -2,7 +2,7 @@ const express = require("express");
 const Role = require("../models/Role");
 const Permission = require("../models/Permission");
 const User = require("../models/User");
-const { authenticate, requirePermission } = require("../middleware/auth");
+const { authenticate, requirePermission } = require("../middlewares/auth");
 const { missingPermissions } = require("../utils/rbac");
 const {
   fail,
