@@ -40,7 +40,7 @@ function requirePermission(...codes) {
         res,
         403,
         "FORBIDDEN",
-        `Bạn đủ quyền hạn thực hiện thao tác này.`
+        `Bạn không đủ quyền hạn thực hiện thao tác này.`
       );
     }
     next();
