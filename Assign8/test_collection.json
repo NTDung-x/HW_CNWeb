@@ -17,7 +17,7 @@
     },
     {
       "key": "adminPassword",
-      "value": "GvAdmin@2026",
+      "value": "GvAdmin@1234",
       "type": "string"
     },
     {
@@ -27,7 +27,7 @@
     },
     {
       "key": "managerPassword",
-      "value": "GvManager@2026",
+      "value": "GvManager@1234",
       "type": "string"
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "key": "auditorPassword",
-      "value": "GvAuditor@2026",
+      "value": "GvAuditor@1234",
       "type": "string"
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "key": "memberPassword",
-      "value": "GvMember@2026",
+      "value": "GvMember@1234",
       "type": "string"
     },
     {
@@ -449,7 +449,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"temp.t15.{{$timestamp}}@sis.hust.edu.vn\",\n  \"fullName\": \"Temp User T15\",\n  \"password\": \"TempUser@2026\",\n  \"roleIds\": [\"{{userManagerRoleId}}\"]\n}",
+              "raw": "{\n  \"email\": \"temp.t15.{{$timestamp}}@sis.hust.edu.vn\",\n  \"fullName\": \"Temp User T15\",\n  \"password\": \"TempUser@1234\",\n  \"roleIds\": [\"{{userManagerRoleId}}\"]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -499,7 +499,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"grantType\": \"password\",\n  \"email\": \"{{tempUserAEmail}}\",\n  \"password\": \"TempUser@2026\"\n}",
+              "raw": "{\n  \"grantType\": \"password\",\n  \"email\": \"{{tempUserAEmail}}\",\n  \"password\": \"TempUser@1234\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -784,7 +784,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"test.t06.{{$timestamp}}@sis.hust.edu.vn\",\n  \"fullName\": \"Nguyen Van Test T06\",\n  \"phone\": \"+84901234567\",\n  \"password\": \"TestUser@2026\"\n}",
+              "raw": "{\n  \"email\": \"test.t06.{{$timestamp}}@sis.hust.edu.vn\",\n  \"fullName\": \"Nguyen Van Test T06\",\n  \"phone\": \"+84901234567\",\n  \"password\": \"TestUser@1234\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -842,7 +842,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"{{targetUserEmail}}\",\n  \"fullName\": \"Duplicate Email\",\n  \"password\": \"TestUser@2026\"\n}",
+              "raw": "{\n  \"email\": \"{{targetUserEmail}}\",\n  \"fullName\": \"Duplicate Email\",\n  \"password\": \"TestUser@1234\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -952,7 +952,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"esc.{{$timestamp}}@sis.hust.edu.vn\",\n  \"fullName\": \"Escalation User\",\n  \"password\": \"TestUser@2026\",\n  \"roleIds\": [\"{{superAdminRoleId}}\"]\n}",
+              "raw": "{\n  \"email\": \"esc.{{$timestamp}}@sis.hust.edu.vn\",\n  \"fullName\": \"Escalation User\",\n  \"password\": \"TestUser@1234\",\n  \"roleIds\": [\"{{superAdminRoleId}}\"]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1499,7 +1499,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"grantType\": \"password\",\n  \"email\": \"{{targetUserEmail}}\",\n  \"password\": \"TestUser@2026\"\n}",
+              "raw": "{\n  \"grantType\": \"password\",\n  \"email\": \"{{targetUserEmail}}\",\n  \"password\": \"TestUser@1234\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1901,7 +1901,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"spoof@sis.hust.edu.vn\",\n  \"fullName\": \"Spoof User\",\n  \"password\": \"TestUser@2026\"\n}",
+              "raw": "{\n  \"email\": \"spoof@sis.hust.edu.vn\",\n  \"fullName\": \"Spoof User\",\n  \"password\": \"TestUser@1234\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
